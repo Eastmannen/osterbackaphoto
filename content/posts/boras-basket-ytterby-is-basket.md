@@ -56,4 +56,5 @@ images:
   - https://pub-ef305913c29145ed99390d0f52ff6dee.r2.dev/wp-content/uploads/2026/12/boras-basket-ytterby-is-basket-E7401722.jpg
   - https://pub-ef305913c29145ed99390d0f52ff6dee.r2.dev/wp-content/uploads/2026/12/boras-basket-ytterby-is-basket-E7401745.jpg
   - https://pub-ef305913c29145ed99390d0f52ff6dee.r2.dev/wp-content/uploads/2026/12/boras-basket-ytterby-is-basket-E7401784.jpg
+  - "https://pub-ef305913c29145ed99390d0f52ff6dee.r2.dev/wp-content/uploads/2026/12/boras-basket-ytterby-is-basket-E7401302-Duplicera.jpg"
 ---

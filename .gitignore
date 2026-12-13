@@ -2,3 +2,5 @@ public/
 .hugo_build.lock
 .DS_Store
 .env
+__pycache__/
+uppladdare/.venv/
