@@ -4,7 +4,32 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{{ if .IsHome }}{{ .Site.Title }} — Sport i bilder{{ else }}{{ .Title }} · {{ .Site.Title }}{{ end }}</title>
-  <meta name="description" content="{{ if .IsHome }}{{ .Site.Params.description }}{{ else }}{{ .Params.excerpt | default .Site.Params.description }}{{ end }}">
+  {{ $desc := .Site.Params.description }}
+  {{ $own := .Params.excerpt }}
+  {{ if and (not $own) .IsPage (eq .Section "posts") }}{{ $own = trim .Plain " \n" }}{{ end }}
+  {{ with $own }}{{ $desc = . | plainify | truncate 200 }}{{ end }}
+  <meta name="description" content="{{ $desc }}">
+  {{/* Förhandsvisning när länken delas i SMS, Messenger, Facebook m.m. */}}
+  {{ $image := .Params.featured_image }}
+  {{ if not $image }}
+    {{/* Startsida och listsidor lånar omslaget från senaste posten. */}}
+    {{ $pool := where site.RegularPages "Section" "posts" }}
+    {{ if and (not .IsHome) .IsNode }}{{ $pool = .Pages }}{{ end }}
+    {{ range first 1 (where $pool "Params.featured_image" "!=" nil).ByDate.Reverse }}
+      {{ $image = .Params.featured_image }}
+    {{ end }}
+  {{ end }}
+  <meta property="og:site_name" content="{{ .Site.Title }}">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:type" content="{{ if and .IsPage (eq .Section "posts") }}article{{ else }}website{{ end }}">
+  <meta property="og:title" content="{{ if .IsHome }}{{ .Site.Title }} — Sport i bilder{{ else }}{{ .Title }}{{ end }}">
+  <meta property="og:description" content="{{ $desc }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  {{ with $image }}
+  <meta property="og:image" content="{{ . | absURL }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{ end }}
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   {{ $css := resources.Get "css/main.css" | minify }}
   <link rel="stylesheet" href="{{ $css.RelPermalink }}">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📷</text></svg>">
